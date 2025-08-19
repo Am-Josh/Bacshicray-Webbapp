@@ -26,7 +26,7 @@ export const products = [
     name: "Bacshicray Track Pants",
     price: 340,
     category: "pants",
-    image: "https://images.unsplash.com/photo-1551698618-1dfe5d97d256?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80",
+    image: "https://source.unsplash.com/featured/687x687?men,track-pants,minimal,black",
     description: "Elastic waist track pants with side pockets and tapered fit.",
     sizes: ["S", "M", "L", "XL"],
     colors: ["Black", "Gray", "Olive"],
