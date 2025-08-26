@@ -93,4 +93,34 @@
     text-transform: uppercase;
     font-size: 0.75rem;
   }
+
+  .fog-brand-text {
+    font-family: 'Helvetica Neue', 'Arial', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* Mobile improvements */
+  .line-clamp-2 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  /* Touch targets */
+  @media (hover: none) and (pointer: coarse) {
+    .fog-hover:hover {
+      transform: none;
+      box-shadow: none;
+    }
+  }
+
+  /* Smooth scrolling on mobile */
+  @supports (-webkit-overflow-scrolling: touch) {
+    body {
+      -webkit-overflow-scrolling: touch;
+    }
+  }
 } 

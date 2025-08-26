@@ -15,7 +15,8 @@ export default {
       },
       fontFamily: {
         'fog': ['Inter', 'Helvetica Neue', 'Arial', 'sans-serif'],
-        'fog-display': ['Libre Baskerville', 'Times New Roman', 'serif']
+        'fog-display': ['Libre Baskerville', 'Times New Roman', 'serif'],
+        'fog-brand': ['Helvetica Neue', 'Arial', 'sans-serif']
       },
       animation: {
         'fade-in': 'fadeIn 0.5s ease-in-out',

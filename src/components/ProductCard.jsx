@@ -67,11 +67,11 @@ const ProductCard = ({ product, viewMode = 'grid' }) => {
         onMouseLeave={() => setIsHovered(false)}
         className="group"
       >
-        <div className="relative overflow-hidden bg-fog-gray">
+        <div className="relative overflow-hidden bg-fog-gray aspect-[3/4]">
           <img
             src={product.image}
             alt={product.name}
-            className="w-full h-80 object-cover group-hover:scale-105 transition-transform duration-500"
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           />
           
           {/* Overlay */}
@@ -87,9 +87,9 @@ const ProductCard = ({ product, viewMode = 'grid' }) => {
               }}
               transition={{ duration: 0.3 }}
               onClick={handleWishlist}
-              className={`p-2 rounded-full ${isWishlisted ? 'bg-fog-gold text-fog-black' : 'bg-fog-black/50 text-fog-white'} hover:bg-fog-gold hover:text-fog-black transition-colors duration-300`}
+              className={`p-3 rounded-full ${isWishlisted ? 'bg-fog-gold text-fog-black' : 'bg-fog-black/50 text-fog-white'} hover:bg-fog-gold hover:text-fog-black transition-colors duration-300`}
             >
-              <Heart className="h-4 w-4" />
+              <Heart className="h-5 w-5" />
             </motion.button>
           </div>
           
@@ -105,19 +105,19 @@ const ProductCard = ({ product, viewMode = 'grid' }) => {
           >
             <button
               onClick={handleAddToCart}
-              className="w-full bg-fog-white text-fog-black py-3 text-sm font-medium tracking-wide hover:bg-fog-gold transition-colors duration-300 flex items-center justify-center gap-2"
+              className="w-full bg-fog-white text-fog-black py-4 text-sm font-medium tracking-wide hover:bg-fog-gold transition-colors duration-300 flex items-center justify-center gap-2 min-h-[52px]"
             >
-              <ShoppingBag className="h-4 w-4" />
+              <ShoppingBag className="h-5 w-5" />
               ADD TO CART
             </button>
           </motion.div>
         </div>
         
         <div className="mt-4">
-          <h3 className="text-fog-white font-medium text-lg mb-2 group-hover:text-fog-gold transition-colors duration-300">
+          <h3 className="text-fog-white font-medium text-sm sm:text-base lg:text-lg mb-2 group-hover:text-fog-gold transition-colors duration-300 line-clamp-2">
             {product.name}
           </h3>
-                              <p className="text-fog-gold font-semibold">A${product.price}</p>
+          <p className="text-fog-gold font-semibold text-sm sm:text-base">A${product.price}</p>
         </div>
       </motion.div>
     </Link>

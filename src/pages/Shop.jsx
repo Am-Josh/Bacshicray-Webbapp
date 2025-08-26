@@ -12,11 +12,17 @@ const Shop = () => {
   const [viewMode, setViewMode] = useState('grid')
   const [filteredProducts, setFilteredProducts] = useState(products)
 
-  // Get category from URL params
+  // Get category and search from URL params
   useEffect(() => {
     const category = searchParams.get('category')
+    const search = searchParams.get('search')
+    
     if (category) {
       setSelectedCategory(category)
+    }
+    
+    if (search) {
+      setSearchTerm(search)
     }
   }, [searchParams])
 
@@ -42,28 +48,41 @@ const Shop = () => {
 
   const handleCategoryChange = (category) => {
     setSelectedCategory(category)
+    const params = new URLSearchParams(searchParams)
     if (category === 'all') {
-      setSearchParams({})
+      params.delete('category')
     } else {
-      setSearchParams({ category })
+      params.set('category', category)
     }
+    setSearchParams(params)
+  }
+
+  const handleSearchChange = (value) => {
+    setSearchTerm(value)
+    const params = new URLSearchParams(searchParams)
+    if (value) {
+      params.set('search', value)
+    } else {
+      params.delete('search')
+    }
+    setSearchParams(params)
   }
 
   return (
     <div className="pt-16 min-h-screen bg-fog-black">
       {/* Header */}
-      <section className="py-16 bg-fog-gradient">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-12 sm:py-16 bg-fog-gradient">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             className="text-center"
           >
-            <h1 className="text-5xl md:text-6xl font-fog-display font-bold text-fog-white mb-6 tracking-wider">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-fog-display font-bold text-fog-white mb-4 sm:mb-6 tracking-wider">
               SHOP
             </h1>
-            <p className="text-fog-white/70 text-lg max-w-2xl mx-auto">
+            <p className="text-fog-white/70 text-base sm:text-lg max-w-2xl mx-auto px-4">
               Discover our complete collection of luxury streetwear and contemporary fashion
             </p>
           </motion.div>
@@ -71,28 +90,28 @@ const Shop = () => {
       </section>
 
       {/* Filters and Search */}
-      <section className="py-8 bg-fog-black border-b border-fog-light-gray">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row gap-6 items-center justify-between">
+      <section className="py-6 sm:py-8 bg-fog-black border-b border-fog-light-gray">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8">
+          <div className="flex flex-col lg:flex-row gap-4 lg:gap-6 items-stretch lg:items-center justify-between">
             {/* Search */}
-            <div className="relative flex-1 max-w-md">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-fog-white/50 h-4 w-4" />
+            <div className="relative flex-1 max-w-md w-full">
+              <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-fog-white/50 h-5 w-5" />
               <input
                 type="text"
                 placeholder="Search products..."
                 value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full bg-fog-gray border border-fog-light-gray text-fog-white pl-10 pr-4 py-3 text-sm focus:outline-none focus:border-fog-gold"
+                onChange={(e) => handleSearchChange(e.target.value)}
+                className="w-full bg-fog-gray border border-fog-light-gray text-fog-white pl-12 pr-4 py-4 text-base focus:outline-none focus:border-fog-gold min-h-[52px]"
               />
             </div>
 
             {/* Category Filter */}
-            <div className="flex items-center gap-4">
-              <Filter className="text-fog-white/50 h-4 w-4" />
+            <div className="flex items-center gap-4 w-full sm:w-auto">
+              <Filter className="text-fog-white/50 h-5 w-5" />
               <select
                 value={selectedCategory}
                 onChange={(e) => handleCategoryChange(e.target.value)}
-                className="bg-fog-gray border border-fog-light-gray text-fog-white px-4 py-3 text-sm focus:outline-none focus:border-fog-gold"
+                className="bg-fog-gray border border-fog-light-gray text-fog-white px-4 py-4 text-base focus:outline-none focus:border-fog-gold min-h-[52px] flex-1 sm:flex-none"
               >
                 {categories.map(category => (
                   <option key={category.id} value={category.id}>
@@ -103,18 +122,18 @@ const Shop = () => {
             </div>
 
             {/* View Mode */}
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-3 justify-center sm:justify-start">
               <button
                 onClick={() => setViewMode('grid')}
-                className={`p-2 ${viewMode === 'grid' ? 'text-fog-gold' : 'text-fog-white/50'} hover:text-fog-gold transition-colors duration-300`}
+                className={`p-3 ${viewMode === 'grid' ? 'text-fog-gold' : 'text-fog-white/50'} hover:text-fog-gold transition-colors duration-300`}
               >
-                <Grid className="h-4 w-4" />
+                <Grid className="h-5 w-5" />
               </button>
               <button
                 onClick={() => setViewMode('list')}
-                className={`p-2 ${viewMode === 'list' ? 'text-fog-gold' : 'text-fog-white/50'} hover:text-fog-gold transition-colors duration-300`}
+                className={`p-3 ${viewMode === 'list' ? 'text-fog-gold' : 'text-fog-white/50'} hover:text-fog-gold transition-colors duration-300`}
               >
-                <List className="h-4 w-4" />
+                <List className="h-5 w-5" />
               </button>
             </div>
           </div>
@@ -157,7 +176,7 @@ const Shop = () => {
 
               <div className={
                 viewMode === 'grid' 
-                  ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8'
+                  ? 'grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6 lg:gap-8'
                   : 'space-y-6'
               }>
                 {filteredProducts.map((product, index) => (
